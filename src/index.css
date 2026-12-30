@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: "IBM Plex Sans Arabic", "Outfit", system-ui, sans-serif;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbars for dark & light themes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Leaflet overrides to keep controls clean inside both themes */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #070d1b !important;
+  z-index: 1;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #e2e8f0 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(37, 99, 235, 0.9) !important;
+  color: #ffffff !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(7, 11, 20, 0.72) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(6px);
+}
+
+.leaflet-control-attribution a {
+  color: #60a5fa !important;
+}
+
+/* Motion utilities respecting prefers-reduced-motion */
+@keyframes aisatFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: aisatFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes orbitalDrift {
+  0% {
+    transform: scale(1.1) translate3d(-1.2%, 1%, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: scale(1.15) translate3d(1.4%, -1.1%, 0) rotate(0.9deg);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.2%, 1%, 0) rotate(-0.8deg);
+  }
+}
+
+@keyframes authEarthDrift {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.4%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes horizonGlowPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+}
+
+.animate-orbital-drift {
+  animation: orbitalDrift 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-auth-drift {
+  animation: authEarthDrift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-horizon-glow {
+  animation: horizonGlowPulse 6.5s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 5.5s ease-in-out infinite;
+}
+
+.orbital-dot-grid {
+  background-image: radial-gradient(rgba(186, 230, 253, 0.24) 1px, transparent 1px);
+  background-size: 58px 58px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-orbital-drift,
+  .animate-auth-drift,
+  .animate-horizon-glow,
+  .animate-scan-sweep {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Print styles for automated PDF report generation */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

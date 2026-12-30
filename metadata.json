@@ -1,0 +1,6 @@
+{
+  "name": "AI SAT — Satellite Image Change Detection",
+  "description": "AI-powered geospatial intelligence platform using Siamese U-Net deep learning for multi-temporal satellite image change detection, interactive GIS analysis, land cover classification, and automated reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
